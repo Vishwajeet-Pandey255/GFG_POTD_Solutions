@@ -1,0 +1,49 @@
+
+class Solution {
+    public int primMST(ArrayList<ArrayList<ArrayList<Integer>>> adj) {
+
+        int V = adj.size();
+
+        boolean[] visited = new boolean[V];
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+            (a, b) -> a[1] - b[1]
+        );
+
+        // Start from vertex 0 with weight 0
+        pq.add(new int[]{0, 0});
+
+        int mstWeight = 0;
+
+        while (!pq.isEmpty()) {
+
+            int[] curr = pq.poll();
+
+            int node = curr[0];
+            int weight = curr[1];
+
+            // Skip already visited nodes
+            if (visited[node]) {
+                continue;
+            }
+
+            visited[node] = true;
+
+            // Add edge weight to MST
+            mstWeight += weight;
+
+            // Explore adjacent vertices
+            for (ArrayList<Integer> edge : adj.get(node)) {
+
+                int neighbor = edge.get(0);
+                int edgeWeight = edge.get(1);
+
+                if (!visited[neighbor]) {
+                    pq.add(new int[]{neighbor, edgeWeight});
+                }
+            }
+        }
+
+        return mstWeight;
+    }
+}
