@@ -1,0 +1,40 @@
+class Solution {
+    public int longestEqualK(int[] arr, int k) {
+        int n = arr.length;
+        int left = 0, ans = 1;
+
+        long sum = 0;
+
+        java.util.TreeMap<Integer, Integer> map = new java.util.TreeMap<>();
+
+        for (int right = 0; right < n; right++) {
+            sum += arr[right];
+            map.put(arr[right], map.getOrDefault(arr[right], 0) + 1);
+
+            while (true) {
+                long max = map.lastKey();
+                long cost = max * (right - left + 1L) - sum;
+
+                if (cost <= k) {
+                    break;
+                }
+
+                int val = arr[left];
+                sum -= val;
+
+                int count = map.get(val);
+                if (count == 1) {
+                    map.remove(val);
+                } else {
+                    map.put(val, count - 1);
+                }
+
+                left++;
+            }
+
+            ans = Math.max(ans, right - left + 1);
+        }
+
+        return ans;
+    }
+}
