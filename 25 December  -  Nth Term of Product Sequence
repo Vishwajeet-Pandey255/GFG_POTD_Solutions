@@ -1,0 +1,50 @@
+class Solution {
+    public int findNthTerm(int n, int[] arr) {
+        final long MOD = 1000000007L;
+        int k = arr.length;
+
+        long[] dp = new long[n + 1];
+        long[] inv = new long[n + 1];
+
+        long product = 1;
+        long invProduct = 1;
+
+        // Calculate initial product and inverse product
+        for (int i = 0; i < k; i++) {
+            dp[i] = arr[i] % MOD;
+            inv[i] = power(dp[i], MOD - 2, MOD);
+
+            product = (product * dp[i]) % MOD;
+            invProduct = (invProduct * inv[i]) % MOD;
+        }
+
+        for (int i = k; i <= n; i++) {
+            dp[i] = product;
+            inv[i] = invProduct;
+
+            // Remove oldest term and add current term
+            product = (product * dp[i]) % MOD;
+            product = (product * inv[i - k]) % MOD;
+
+            invProduct = (invProduct * inv[i]) % MOD;
+            invProduct = (invProduct * dp[i - k]) % MOD;
+        }
+
+        return (int) dp[n];
+    }
+
+    private long power(long a, long b, long mod) {
+        long result = 1;
+
+        while (b > 0) {
+            if ((b & 1) == 1) {
+                result = (result * a) % mod;
+            }
+
+            a = (a * a) % mod;
+            b >>= 1;
+        }
+
+        return result;
+    }
+}
