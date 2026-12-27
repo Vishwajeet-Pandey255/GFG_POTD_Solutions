@@ -1,0 +1,31 @@
+class Solution {
+    public int[] bitonicArray(int n, int l, int r) {
+
+        long range = (long) r - l + 1;
+
+        // Check maximum possible bitonic sequence length
+        if (n > 2 * range - 1) {
+            return new int[]{-1};
+        }
+
+        int[] ans = new int[n];
+
+        // Minimum elements required before peak
+        int inc = (int) Math.max(2, n - range + 1);
+
+        // Construct strictly increasing part
+        int start = r - inc + 1;
+
+        int idx = 0;
+        for (int i = start; i <= r; i++) {
+            ans[idx++] = i;
+        }
+
+        // Construct strictly decreasing part
+        for (int i = r - 1; idx < n; i--) {
+            ans[idx++] = i;
+        }
+
+        return ans;
+    }
+}
